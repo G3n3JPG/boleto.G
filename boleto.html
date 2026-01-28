@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boleto</title>
+    <link rel="stylesheet" href="boleto.css"/>
+</head>
+<body>
+    <h1>Boleto de avión</h1>
+    <h8>Nombre:<input type="text" id="nombre"></h8><br>
+    <h8>Correo:<input type="email" id="correo"></h8><br>
+    <h8>Origen</body></h8>
+    <select>
+        <option>selecciona</option>
+        <option>Mexico</option>
+        <option>Canada</option>
+        <option>EUA</option>
+        <option>Alaska</option>
+        <option>Colombia</option>
+        <option>Venezuela</option>
+        <option>Brasil</option>
+        <option>Chile</option>
+        <option>Cuba</option>
+        <option>Kenia</option>
+        <option>Australia</option>
+        <option>China</option>
+        <option>Japon</option>
+        <option>Rusia</option>
+        <option>Suiza</option>
+        <option>Inglaterra</option>
+        <option>Francia</option>
+        <option>Italia</option>
+    </select><br>
+    <h8>Destino</h8>
+    <select>
+        <option>selecciona</option>
+        <option>Mexico</option>
+        <option>Canada</option>
+        <option>EUA</option>
+        <option>Alaska</option>
+        <option>Colombia</option>
+        <option>Venezuela</option>
+        <option>Brasil</option>
+        <option>Chile</option>
+        <option>Cuba</option>
+        <option>Kenia</option>
+        <option>Australia</option>
+        <option>China</option>
+        <option>Japon</option>
+        <option>Rusia</option>
+        <option>Suiza</option>
+        <option>Inglaterra</option>
+        <option>Francia</option>
+        <option>Italia</option>
+    </select><br>
+    <h8>Fecha de viaje:<input type="date" id="fecha"></h8><br>
+    <h8>Tipo de viaje:</h8><br><!--opciones de tipo de viaje-->
+    <input type="radio" name="viaje" value="Turista($2000)"/>Turista $2000<br>
+    <h7><input type="radio" name="viaje" value="Primera clase ($4000)"/>Primera clase $4000</h7><br>
+    <h8>Incluir equipaje extra?</h8><br><!--hacer si se acepto y que hacer si no-->
+    <input type="checkbox" id="extra" value="si"/>Acepto<br>
+    <button onclick="generar()">Guardar</button>
+    <div id="Boleto"></div>
+    <div id="qr"></div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script><!--link para crear codigo qr-->
+    <script>
+        function generar(){
+            var nombre=document.getElementById("nombre").value;
+            var correo=document.getElementById("correo").value;
+            var fecha=document.getElementById("fecha").value;
+            var viaje=document.querySelector('input[name="viaje"]:checked');
+            var extra=document.getElementById("extra").checked;
+
+            if(!nombre || !correo || !fecha || !viaje){<!--si te falta algote pide llenar todo-->
+                alert("llena todos los campos");
+                return;
+            }
+            if(extra){
+                var equipaje="si";
+            }else{
+                var equipaje="noo";
+            }
+            document.getElementById("Boleto").innerHTML=`<!--resume los datos que ingresaste en la parte de abajo*/-->
+            <h1>Boleto de avión</h1><br>
+            Nombre: ${nombre}<br>
+            Correo: ${correo}<br>
+            Fecha de naciemiento: ${fecha}<br>
+            viaje: ${viaje.value}<br>
+            extra: ${equipaje}<br>
+            `;
+            var qr=document.getElementById("qr");//edicion del codigo qr
+            new QRCode(qr,{
+                text: correo,
+                width: 200,
+                height: 200,
+                colorDark: "#FFFFFF",
+                colorLight: "#000"
+        });
+        }
+        </script>
+</body>
+</html>
